@@ -54,7 +54,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
   const rotationLabel = ['0° 北', '90° 東', '180° 南', '270° 西'][state.rotation];
 
   return (
-    <div className="absolute top-3 left-3 right-3 flex flex-col gap-2 pointer-events-none z-20">
+    <div className="ms-hud absolute top-3 left-3 right-3 flex flex-col gap-2 pointer-events-none z-20">
       {/* Active Disaster Warning Banner */}
       {state.activeDisaster && (
         <div className="self-center pointer-events-auto animate-bounce">
@@ -76,11 +76,11 @@ export const TopHUD: React.FC<TopHUDProps> = ({
       )}
 
       {/* Main Top Bar */}
-      <header className="flex items-center justify-between gap-3 w-full">
+      <header className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 w-full">
         {/* Brand & Date Panel */}
         <div className="flex items-center gap-3 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 shadow-xl rounded-2xl px-4 py-2 pointer-events-auto">
           <div className="flex flex-col">
-            <span className="text-sm font-black tracking-tight text-white flex items-center gap-1.5">
+            <span className="text-sm font-black tracking-tight text-white flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-emerald-400">🏙️</span> 天際微城
               <span className="text-xs font-normal text-slate-400">Mini Skylines</span>
             </span>
@@ -122,7 +122,8 @@ export const TopHUD: React.FC<TopHUDProps> = ({
         </div>
 
         {/* Center Vital Metrics Bar */}
-        <div className="flex items-center gap-4 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 shadow-xl rounded-2xl px-4 py-2 pointer-events-auto max-w-3xl">
+        {/* 手機上數值列單獨一排，超出寬度可左右滑動 */}
+        <div className="flex items-center gap-4 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 shadow-xl rounded-2xl px-4 py-2 pointer-events-auto max-w-full sm:max-w-3xl overflow-x-auto">
           {/* Treasury Money */}
           <button
             onClick={onOpenBudget}

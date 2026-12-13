@@ -16,7 +16,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   const toolsList: ToolDef[] = Object.values(TOOL_DEFINITIONS);
 
   return (
-    <footer className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-slate-900/95 backdrop-blur-md border border-slate-700/70 shadow-2xl rounded-2xl p-2 z-20 max-w-full overflow-x-auto">
+    <footer className="ms-dock absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-slate-900/95 backdrop-blur-md border border-slate-700/70 shadow-2xl rounded-2xl p-2 z-20 max-w-full overflow-x-auto">
       {toolsList.map((tool) => {
         const isActive = selectedTool === tool.id;
         const canAfford = tool.cost === 0 || money >= tool.cost;

@@ -88,7 +88,7 @@ export const Minimap: React.FC<MinimapProps> = ({
   };
 
   return (
-    <div className="absolute bottom-20 right-4 bg-slate-900/90 backdrop-blur-md border border-slate-700/70 shadow-2xl rounded-2xl p-2 z-20 flex flex-col items-center gap-1.5">
+    <div className="ms-minimap absolute bottom-20 right-4 bg-slate-900/90 backdrop-blur-md border border-slate-700/70 shadow-2xl rounded-2xl p-2 z-20 flex flex-col items-center gap-1.5">
       <div className="relative rounded-lg overflow-hidden border border-slate-700/60 cursor-crosshair">
         <canvas
           ref={canvasRef}

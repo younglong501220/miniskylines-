@@ -141,6 +141,7 @@ export default function App() {
   const [toast, setToast] = useState<{ message: string; type: 'info' | 'error' | 'success' } | null>(null);
 
   const isDraggingRef = useRef(false);
+  const activePointersRef = useRef(new Set<number>());
   const dragStartRef = useRef({ x: 0, y: 0, camX: 0, camY: 0 });
   const toastTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -734,10 +735,29 @@ export default function App() {
       {/* Main Isometric 2.5D Canvas */}
       <canvas
         ref={canvasRef}
-        className="w-full h-full block cursor-crosshair active:cursor-grabbing"
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
+        className="w-full h-full block cursor-crosshair active:cursor-grabbing touch-none"
+        // 改用指標事件：滑鼠與手指都能拖曳平移、點一下建造（原本只支援滑鼠）
+        onPointerDown={(e) => {
+          activePointersRef.current.add(e.pointerId);
+          e.currentTarget.setPointerCapture?.(e.pointerId);
+          // 第二根手指放下時不當成點擊建造，也不拖動
+          if (activePointersRef.current.size > 1) { isDraggingRef.current = true; return; }
+          handleMouseDown(e);
+        }}
+        onPointerMove={(e) => {
+          if (activePointersRef.current.size > 1) return;
+          handleMouseMove(e);
+        }}
+        onPointerUp={(e) => {
+          const multi = activePointersRef.current.size > 1;
+          activePointersRef.current.delete(e.pointerId);
+          if (multi) { isDraggingRef.current = true; return; }
+          handleMouseUp(e);
+        }}
+        onPointerCancel={(e) => {
+          activePointersRef.current.delete(e.pointerId);
+          isDraggingRef.current = false;
+        }}
         onWheel={handleWheel}
       />
 
@@ -772,10 +792,10 @@ export default function App() {
       <button
         onClick={() => setActiveModal('help')}
         title="市長指引與建築玩法說明"
-        className="absolute top-20 right-4 z-20 bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded-xl border border-slate-700/60 shadow-lg text-xs font-semibold flex items-center gap-1.5 backdrop-blur-md transition-colors"
+        className="ms-help absolute top-20 right-4 z-20 bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded-xl border border-slate-700/60 shadow-lg text-xs font-semibold flex items-center gap-1.5 backdrop-blur-md transition-colors"
       >
         <span>📖</span>
-        <span>市長指引</span>
+        <span className="hidden sm:inline">市長指引</span>
       </button>
 
       {/* Budget Modal */}

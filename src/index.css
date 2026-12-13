@@ -12,3 +12,22 @@ body,
   background-color: #0b0f17;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif;
 }
+
+/* 手機版面：小地圖縮小、說明鈕移到左下（不再壓在數值列上） */
+@media (max-width: 639px), (pointer: coarse) and (max-height: 600px) {
+  .ms-minimap { zoom: 0.7; bottom: 130px !important; }
+  .ms-help { top: auto !important; bottom: 96px; left: 16px; right: auto !important; }
+}
+/* 手機上數值標籤不換行（原本「市庫資金」會擠成直排）；各列超出寬度可左右滑動 */
+@media (max-width: 639px), (pointer: coarse) and (max-height: 600px) {
+  .ms-hud span { white-space: nowrap; }
+  .ms-hud header > * { max-width: 100%; overflow-x: auto; }
+  .ms-hud header > * > * { flex-shrink: 0; }
+}
+/* 手機橫放：頂部資訊與底部工具列縮小，讓地圖露出來 */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  .ms-hud { zoom: 0.72; }
+  .ms-dock { zoom: 0.8; }
+  .ms-minimap { zoom: 0.6; bottom: 110px !important; }
+  .ms-help { bottom: 84px; }
+}
